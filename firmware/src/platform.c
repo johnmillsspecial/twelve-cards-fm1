@@ -49,9 +49,7 @@ enum { ENC_SELECT = 0, ENC_ALGORITHM = 1, ENC_KNOB1 = 2, ENC_KNOB2 = 3, ENC_KNOB
 #include "fm1_sys.h"
 #include "fm1_irq.h"
 #include "fm1_guard.h"
-#include "fm1_cpu1.h"                          /* the second core: organ_split (organ_core.h) hands it the odd tonewheels */
-#define ORGAN_C1_RUN(fn, arg) fm1_cpu1_run(fn, arg)
-#define ORGAN_C1_WAIT() fm1_cpu1_wait()
+#include "fm1_cpu1.h"                          /* the second core: kept halted */
 #if BOARD_SMK37
 #include "smk_input.h"                          /* keys with velocity, buttons, 8 encoders, LEDs, pads, faders, wheels */
 #include "smk_wheel.h"                          /* the pitch wheel as a bend (MIDI out) */
@@ -536,7 +534,7 @@ void fm1_cstart(void)
 #endif
     fm1_timer5_start(isr_timer5, 4);
     fm1_guard_pc_open();                        /* core 1 starts in the chip's ROM: the PC limits open while it comes up */
-    fm1_cpu1_start();                           /* -1 (it did not answer): one core, nothing else changes */
+    /* Twelve cards needs one core: the second stays halted */
     fm1_guard_enable(FM1_GUARD_PC);
     fm1_guard_lock_top();
     fm1_irq_enable_all();

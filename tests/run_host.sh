@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-only
 # Run firmware/src/dinghy.c on this computer (tests/host.c): build/host/dinghy.wav and the screens as PNG.
-#   tests/run_host.sh [script]                 the FM-1
+#   tests/run_host.sh [script]
 #   BOARD=smk37 tests/run_host.sh [script]     the SMK-37 (pads, faders, wheels, 37 keys): build/host/smk37*, the pads under the screen
 set -e
 cd "$(dirname "$0")/.."

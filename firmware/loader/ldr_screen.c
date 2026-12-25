@@ -1,20 +1,20 @@
 /* SPDX-License-Identifier: GPL-3.0-only
  * Copyright (C) 2026 zvenson (from OberVave; the Firmware Hub's look)
  * Copyright (C) 2026 illuminus5 (Skiff: the idea, a loader that draws, its 5 x 7 letters and the order of things)
- * B3 ORGAN: the logo above the progress, R-Jeb */
+ * B3 ORGAN: the logo above the progress, R-Jeb; Twelve cards: its own logo and colours */
 /* The update loader's screen (loader.c; tests/ldr_screen_host.c draws it on the PC). A unit whose install was cut off comes
- * back to the loader at every power-on; it says what it does, under the B3 ORGAN logo (organ_logo.h, the app's):
+ * back to the loader at every power-on; it says what it does, under the TWELVE CARDS logo (organ_logo.h, the app's):
  *   the logo, 240 x 240, its foot line given over to the progress
  *   20 segments: a light running to and fro while it waits (ldr_anim), the share written while it writes
  *   under them what happens (UPDATE MODE, WRITING 57%, UPDATE FAILED) and what to do
  * Drawn with the loader's own letters (the app area may be half written: never read), before USB starts (USB is
  * polled: the panel's ~0.3 s init would leave the host's enumeration unanswered). */
 #include "../src/organ_logo.h"
-#define LDR_COLOUR 0xE447u               /* the logo's amber, #E0893A */
-#define LDR_BG 0x3964u                   /* the logo's brown, #3E2D20 */
-#define LDR_INK 0xF75Bu                  /* #F0EADC */
-#define LDR_SUB 0xC5B4u                  /* #C4B4A2 */
-#define LDR_DIM 0x28E2u                  /* a segment off, #2A1F17 */
+#define LDR_COLOUR 0xEFE7u
+#define LDR_BG 0xEA04u
+#define LDR_INK 0x1040u
+#define LDR_SUB 0x1040u
+#define LDR_DIM 0x9101u
 #define LDR_MIX(a, b) ((((a) >> 11) + ((b) >> 11)) / 2u << 11 | ((((a) >> 5) & 63u) + (((b) >> 5) & 63u)) / 2u << 5 | \
                        (((a) & 31u) + ((b) & 31u)) / 2u)
 #define LDR_TAIL LDR_MIX(LDR_COLOUR, LDR_DIM)   /* the waiting light's afterglow: halfway to a segment off */
