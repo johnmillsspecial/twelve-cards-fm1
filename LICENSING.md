@@ -9,7 +9,7 @@ complete source under the same licence too.
 | | |
 | --- | --- |
 | The platform: `firmware/hal/`, `firmware/loader/`, `crt0.S`, `app.ld`, `firmware/src/` (`usb.c`, `ota.c`, `recovery.c`, `lcd.c`, `gfx.c`, `libc.c`, `bootguard.h`, `uac_fir.h`), `tools/` | Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments ([Felucca](https://github.com/hugelton/Felucca)), with the changes of [SLOOP](https://github.com/isod89/sloop-fm1) (isod89) |
-| The app `firmware/src/dinghy.c`, the wiring `platform.c`, the host mode `tests/`, the docs | zvenson |
+| The wiring `platform.c`, the host mode `tests/host.c` | zvenson, R-Jeb |
 
 ## Third-party material
 
@@ -18,26 +18,16 @@ complete source under the same licence too.
 | Terminus font 8x16 (ter-u16n), rendered into `firmware/gen/felucca_font.h` | SIL OFL 1.1 | `assets/fonts/Terminus-LICENSE.txt` |
 | JieLi AC79 SDK: `uboot.boot`, `cfg_tool.bin`, `eq_cfg_hw.bin` are read from your SDK checkout at build time and placed in the package; no SDK files are in this tree | Apache-2.0 | <https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK> |
 
-The site's installer uses Felucca's web update protocol unchanged: `docs/js/fm1ota.js` and `docs/js/fm1pkg.js` are Copyright (C) 2026 Leo Kuroshita, Hügelton Instruments, GPL-3.0-only (taken from Felucca through Clipper, isod89). The logo (`tools/gen_logo.py`, `firmware/src/organ_logo.h`, `docs/logo*.png`) is drawn by that script; its lettering is Poppins (SIL OFL 1.1).
+The site's installer uses Felucca's web update protocol unchanged: `docs/js/fm1ota.js` and `docs/js/fm1pkg.js` are Copyright (C) 2026 Leo Kuroshita, Hügelton Instruments, GPL-3.0-only (taken from Felucca through Clipper, isod89).
 
 `firmware/src/midi_uart.c` and `firmware/hal/fm1_uart.h` (TRS MIDI IN) are Copyright (C) 2026 Leo Kuroshita, Hügelton Instruments, GPL-3.0, taken from Felucca; `tests/midi_uart_test.c` is a host test for it.
 
-## setBfree
+## Twelve cards
 
-The organ model in `firmware/src/dinghy.c` (wheel gear ratios, drawbar footage mapping, percussion and scanner
-parameters, MIDI controller numbers) is derived from setBfree, <https://github.com/pantherb/setBfree>,
-Copyright (C) Fredrik Kilander, Will Panther, Robin Gareus, Ken Restivo and others, GPL-2.0-or-later. The code here
-is a fixed-point rewrite for the FM-1, not a copy of setBfree's source; the combined firmware is GPL-3.0-only.
-`tools/gen_organ.py` and the generated `firmware/src/organ_tab.h` carry the wheel tables. `data/setbfree-default.pgm` is a
-copy of setBfree's `pgm/default.pgm` (GPL-2.0-or-later); `tools/gen_programs.py` turns it into `firmware/src/organ_pgm.h`.
-`data/setbfree-contrib.txt` is setBfree's own key/drawbar/wheel gain matrix (dumped with `tools/dump_contrib.c`, GPL-2.0-or-later); `tools/gen_contrib.py` turns it into `firmware/src/organ_contrib.h`.
-`data/setbfree-whirl.txt` is setBfree's whirl (Leslie) table dump (`tools/dump_whirl.c`, GPL-2.0-or-later); `tools/gen_leslie.py` turns it into `firmware/src/organ_leslie.h`. The reverb in `organ_fx.h` follows `b_reverb/reverb.c`.
-The controller numbers and value ranges follow setBfree's `src/midi.c`.
+The organ (`firmware/src/cards_core.h`, `cards_tab.h`, `cards_song.h`, the app `dinghy.c`, `tools/gen_cards.mjs`, `tools/garage_fire.js`, `tools/gen_logo.py`, the start screen, the
+install page) is new in this project, GPL-3.0-only. "Garage Fire" is an original tune. No setBfree code or data remains in this tree.
 
-## The logo
-
-`assets/logo.svg` / `logo.png` carry the designburg signet: Copyright (C) designburg, all rights reserved, not under
-the GPL. It marks Dinghy itself; a fork uses its own logo.
+The project is a fork of [B3 ORGAN](https://github.com/R-Jeb/setBfree-fm1) by R-Jeb, whose platform changes, update screen, build and settings code it keeps.
 
 ## Trademarks
 
